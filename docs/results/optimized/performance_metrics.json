@@ -1,0 +1,16 @@
+{
+    "samples": 116,
+    "classes": 40,
+    "correct_predictions": 105,
+    "incorrect_predictions": 11,
+    "accuracy": 0.9051724137931034,
+    "balanced_accuracy": 0.9083333333333332,
+    "macro_precision": 0.9279166666666667,
+    "macro_recall": 0.9083333333333332,
+    "macro_f1": 0.9059523809523811,
+    "weighted_f1": 0.9027093596059114,
+    "cohen_kappa": 0.902714242146996,
+    "matthews_correlation": 0.9034032844900106,
+    "model": "Optimized BiGRU",
+    "evaluation_split": "Validation"
+}

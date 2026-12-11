@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 1200 380"
+font-family="Arial, Helvetica, sans-serif"
+role="img">
+<title>dataset distribution.svg</title>
+<defs>
+  <linearGradient id="accent">
+    <stop offset="0%" stop-color="#22D3EE"/>
+    <stop offset="100%" stop-color="#A78BFA"/>
+  </linearGradient>
+  <pattern id="grid" width="32" height="32"
+           patternUnits="userSpaceOnUse">
+    <path d="M32 0 H0 V32" fill="none"
+          stroke="#24354B" stroke-width="0.5"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="1200" height="380" rx="20" fill="#080F1D" stroke="none"/>
+<rect x="0" y="0" width="1200" height="380" rx="20" fill="url(#grid)" stroke="none"/>
+<text x="40" y="55" fill="#F1F5F9" font-size="34" font-weight="700" text-anchor="start">Dataset Distribution</text><text x="40" y="90" fill="#94A3B8" font-size="20" font-weight="400" text-anchor="start">Selected INCLUDE subset - 800 videos</text><rect x="40" y="130" width="795.2" height="50" rx="0" fill="#22D3EE" stroke="none"/><text x="437.6" y="162" fill="#080F1D" font-size="19" font-weight="700" text-anchor="middle">71.0%</text><rect x="835.2" y="130" width="162.4" height="50" rx="0" fill="#A78BFA" stroke="none"/><text x="916.4000000000001" y="162" fill="#080F1D" font-size="19" font-weight="700" text-anchor="middle">14.5%</text><rect x="997.6" y="130" width="162.4" height="50" rx="0" fill="#F59E0B" stroke="none"/><text x="1078.8" y="162" fill="#080F1D" font-size="19" font-weight="700" text-anchor="middle">14.5%</text><rect x="40" y="215" width="360" height="125" rx="12" fill="#111F32" stroke="none"/><text x="60" y="250" fill="#22D3EE" font-size="20" font-weight="700" text-anchor="start">Training</text><text x="60" y="305" fill="#F1F5F9" font-size="43" font-weight="700" text-anchor="start">568</text><rect x="420" y="215" width="360" height="125" rx="12" fill="#111F32" stroke="none"/><text x="440" y="250" fill="#A78BFA" font-size="20" font-weight="700" text-anchor="start">Validation</text><text x="440" y="305" fill="#F1F5F9" font-size="43" font-weight="700" text-anchor="start">116</text><rect x="800" y="215" width="360" height="125" rx="12" fill="#111F32" stroke="none"/><text x="820" y="250" fill="#F59E0B" font-size="20" font-weight="700" text-anchor="start">Testing</text><text x="820" y="305" fill="#F1F5F9" font-size="43" font-weight="700" text-anchor="start">116</text>
+</svg>

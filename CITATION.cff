@@ -1,0 +1,35 @@
+
+@'
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite this repository and the original INCLUDE dataset."
+title: "Real-Time Indian Sign Language Recognition Using MediaPipe and Optimized BiGRU"
+type: software
+authors:
+  - given-names: "Aribam Aditya"
+    family-names: "Sharma"
+repository-code: "https://github.com/shadow-leaked/indian-sign-language-recognition-bigru"
+abstract: "A CPU-compatible Indian Sign Language recognition research project using MediaPipe landmarks, bidirectional GRU networks, PyTorch and OpenCV for isolated sign classification and webcam-based recognition."
+keywords:
+  - Indian Sign Language
+  - Sign Language Recognition
+  - MediaPipe
+  - Bidirectional GRU
+  - PyTorch
+  - Computer Vision
+  - Deep Learning
+  - Assistive Technology
+references:
+  - type: conference-paper
+    title: "INCLUDE: A Large Scale Dataset for Indian Sign Language Recognition"
+    authors:
+      - given-names: Advaith
+        family-names: Sridhar
+      - given-names: Rohith Gandhi
+        family-names: Ganesan
+      - given-names: Pratyush
+        family-names: Kumar
+      - given-names: Mitesh
+        family-names: Khapra
+    year: 2020
+    doi: "10.1145/3394171.3413528"
+'@ | Set-Content ".\CITATION.cff" -Encoding UTF8

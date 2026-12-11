@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 1200 400"
+font-family="Arial, Helvetica, sans-serif"
+role="img">
+<title>feature representation.svg</title>
+<defs>
+  <linearGradient id="accent">
+    <stop offset="0%" stop-color="#22D3EE"/>
+    <stop offset="100%" stop-color="#A78BFA"/>
+  </linearGradient>
+  <pattern id="grid" width="32" height="32"
+           patternUnits="userSpaceOnUse">
+    <path d="M32 0 H0 V32" fill="none"
+          stroke="#24354B" stroke-width="0.5"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="1200" height="400" rx="20" fill="#080F1D" stroke="none"/>
+<rect x="0" y="0" width="1200" height="400" rx="20" fill="url(#grid)" stroke="none"/>
+<text x="40" y="55" fill="#F1F5F9" font-size="32" font-weight="700" text-anchor="start">Landmark Feature Representation</text><rect x="40" y="100" width="270" height="155" rx="12" fill="#111F32" stroke="none"/><text x="58" y="135" fill="#22D3EE" font-size="16" font-weight="700" text-anchor="start">LEFT HAND</text><text x="58" y="188" fill="#F1F5F9" font-size="42" font-weight="700" text-anchor="start">63</text><text x="58" y="225" fill="#94A3B8" font-size="17" font-weight="400" text-anchor="start">21 x 3</text><rect x="325" y="100" width="270" height="155" rx="12" fill="#111F32" stroke="none"/><text x="343" y="135" fill="#A78BFA" font-size="16" font-weight="700" text-anchor="start">RIGHT HAND</text><text x="343" y="188" fill="#F1F5F9" font-size="42" font-weight="700" text-anchor="start">63</text><text x="343" y="225" fill="#94A3B8" font-size="17" font-weight="400" text-anchor="start">21 x 3</text><rect x="610" y="100" width="270" height="155" rx="12" fill="#111F32" stroke="none"/><text x="628" y="135" fill="#34D399" font-size="16" font-weight="700" text-anchor="start">UPPER BODY</text><text x="628" y="188" fill="#F1F5F9" font-size="42" font-weight="700" text-anchor="start">12</text><text x="628" y="225" fill="#94A3B8" font-size="17" font-weight="400" text-anchor="start">6 x 2</text><rect x="895" y="100" width="270" height="155" rx="12" fill="#111F32" stroke="none"/><text x="913" y="135" fill="#F59E0B" font-size="16" font-weight="700" text-anchor="start">DETECTION FLAGS</text><text x="913" y="188" fill="#F1F5F9" font-size="42" font-weight="700" text-anchor="start">3</text><text x="913" y="225" fill="#94A3B8" font-size="17" font-weight="400" text-anchor="start">3 indicators</text><rect x="40" y="290" width="1120" height="70" rx="12" fill="#143047" stroke="none"/><text x="600" y="335" fill="#22D3EE" font-size="29" font-weight="700" text-anchor="middle">32 frames x 141 features = 4,512 values</text>
+</svg>

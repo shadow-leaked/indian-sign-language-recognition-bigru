@@ -1,0 +1,160 @@
+
+if (Test-Path ".\.gitignore") {
+    Copy-Item ".\.gitignore" ".\.gitignore.backup" -Force
+}
+
+@'
+# ============================================================
+# INDIAN SIGN LANGUAGE RECOGNITION - BIGRU
+# Developer: Aribam Aditya Sharma
+# ============================================================
+
+# Python virtual environments
+.venv/
+.venv_clean/
+venv/
+env/
+ENV/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Private environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+secrets.json
+secrets/
+credentials/
+.kaggle/
+kaggle.json
+
+# Raw datasets and derived features
+/datasets/
+/processed/
+*.npy
+*.npz
+*.parquet
+*.h5
+*.hdf5
+
+# Raw video and audio recordings
+*.[mM][oO][vV]
+*.[mM][pP]4
+*.avi
+*.mkv
+*.webm
+*.wav
+
+# Model checkpoints and weights
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.pkl
+*.pickle
+*.joblib
+
+# Local training and experiment outputs
+/outputs/
+/experiments/
+/runs/
+/checkpoints/
+/wandb/
+/mlruns/
+
+# Backups and diagnostic reports
+/backup/
+/logs/
+*.log
+*.bak
+*.backup
+README.previous.md
+performance_analysis_input.txt
+repository_audit_*.txt
+migration_log_*.txt
+
+# Downloaded archives
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+/temp/
+/tmp/
+
+# Retain public documentation
+!/docs/
+!/docs/assets/
+!/docs/results/
+!/docs/architecture/
+!/README.md
+!/REFERENCES.md
+!/DATASET.md
+!/MODEL_CARD.md
+!/CITATION.cff
+!/requirements.txt
+!/LICENSE
+'@ | Set-Content ".\.gitignore" -Encoding ASCII
+
+Write-Host "Production .gitignore created." -ForegroundColor Green
+
+# ============================================================
+# PRIVATE DOCUMENTATION AND INTERNAL AUDITS
+# ============================================================
+
+/docs/inventory/
+/docs/*.txt
+/docs/*.csv
+/docs/*.log
+/docs/*.json
+
+# Local diagnostic reports
+*hardware_report*
+*repository_audit*
+*github_readiness*
+*final_evaluation_audit*
+*prepublication_audit*
+
+# Preserve public documentation
+!/docs/assets/
+!/docs/results/
+!/docs/architecture/
+!/docs/guides/

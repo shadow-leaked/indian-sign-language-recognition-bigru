@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 1200 455"
+font-family="Arial, Helvetica, sans-serif"
+role="img">
+<title>architecture.svg</title>
+<defs>
+  <linearGradient id="accent">
+    <stop offset="0%" stop-color="#22D3EE"/>
+    <stop offset="100%" stop-color="#A78BFA"/>
+  </linearGradient>
+  <pattern id="grid" width="32" height="32"
+           patternUnits="userSpaceOnUse">
+    <path d="M32 0 H0 V32" fill="none"
+          stroke="#24354B" stroke-width="0.5"/>
+  </pattern>
+</defs>
+<rect x="0" y="0" width="1200" height="455" rx="20" fill="#080F1D" stroke="none"/>
+<rect x="0" y="0" width="1200" height="455" rx="20" fill="url(#grid)" stroke="none"/>
+<text x="40" y="55" fill="#F1F5F9" font-size="34" font-weight="700" text-anchor="start">Recognition Architecture</text><rect x="40" y="100" width="350" height="125" rx="12" fill="#111F32" stroke="#29455E"/><text x="60" y="128" fill="#22D3EE" font-size="17" font-weight="700" text-anchor="start">01</text><text x="60" y="165" fill="#F1F5F9" font-size="23" font-weight="700" text-anchor="start">VIDEO INPUT</text><text x="60" y="197" fill="#94A3B8" font-size="18" font-weight="400" text-anchor="start">INCLUDE / Webcam</text><text x="405" y="168" fill="#22D3EE" font-size="24" font-weight="700" text-anchor="middle">&gt;</text><rect x="420" y="100" width="350" height="125" rx="12" fill="#111F32" stroke="#29455E"/><text x="440" y="128" fill="#22D3EE" font-size="17" font-weight="700" text-anchor="start">02</text><text x="440" y="165" fill="#F1F5F9" font-size="23" font-weight="700" text-anchor="start">MEDIAPIPE</text><text x="440" y="197" fill="#94A3B8" font-size="18" font-weight="400" text-anchor="start">Landmark extraction</text><text x="785" y="168" fill="#22D3EE" font-size="24" font-weight="700" text-anchor="middle">&gt;</text><rect x="800" y="100" width="350" height="125" rx="12" fill="#111F32" stroke="#29455E"/><text x="820" y="128" fill="#22D3EE" font-size="17" font-weight="700" text-anchor="start">03</text><text x="820" y="165" fill="#F1F5F9" font-size="23" font-weight="700" text-anchor="start">PREPROCESS</text><text x="820" y="197" fill="#94A3B8" font-size="18" font-weight="400" text-anchor="start">32 x 141 features</text><rect x="40" y="265" width="350" height="125" rx="12" fill="#111F32" stroke="#29455E"/><text x="60" y="293" fill="#22D3EE" font-size="17" font-weight="700" text-anchor="start">04</text><text x="60" y="330" fill="#F1F5F9" font-size="23" font-weight="700" text-anchor="start">BIGRU</text><text x="60" y="362" fill="#94A3B8" font-size="18" font-weight="400" text-anchor="start">2 layers / hidden 96</text><text x="405" y="333" fill="#22D3EE" font-size="24" font-weight="700" text-anchor="middle">&gt;</text><rect x="420" y="265" width="350" height="125" rx="12" fill="#111F32" stroke="#29455E"/><text x="440" y="293" fill="#22D3EE" font-size="17" font-weight="700" text-anchor="start">05</text><text x="440" y="330" fill="#F1F5F9" font-size="23" font-weight="700" text-anchor="start">CLASSIFIER</text><text x="440" y="362" fill="#94A3B8" font-size="18" font-weight="400" text-anchor="start">Temporal mean pooling</text><text x="785" y="333" fill="#22D3EE" font-size="24" font-weight="700" text-anchor="middle">&gt;</text><rect x="800" y="265" width="350" height="125" rx="12" fill="#111F32" stroke="#29455E"/><text x="820" y="293" fill="#22D3EE" font-size="17" font-weight="700" text-anchor="start">06</text><text x="820" y="330" fill="#F1F5F9" font-size="23" font-weight="700" text-anchor="start">OUTPUT</text><text x="820" y="362" fill="#94A3B8" font-size="18" font-weight="400" text-anchor="start">40 isolated sign classes</text><text x="600" y="420" fill="#94A3B8" font-size="19" font-weight="400" text-anchor="middle">Landmark-based temporal classification</text>
+</svg>

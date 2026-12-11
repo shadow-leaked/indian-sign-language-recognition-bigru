@@ -1,0 +1,16 @@
+{
+    "samples": 116,
+    "classes": 40,
+    "correct_predictions": 99,
+    "incorrect_predictions": 17,
+    "accuracy": 0.853448275862069,
+    "balanced_accuracy": 0.8541666666666666,
+    "macro_precision": 0.869047619047619,
+    "macro_recall": 0.8541666666666666,
+    "macro_f1": 0.8441666666666666,
+    "weighted_f1": 0.8416666666666666,
+    "cohen_kappa": 0.8496378192908883,
+    "matthews_correlation": 0.8512621833968499,
+    "model": "Baseline BiGRU",
+    "evaluation_split": "Test"
+}

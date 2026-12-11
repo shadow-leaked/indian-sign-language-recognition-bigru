@@ -158,3 +158,31 @@ Write-Host "Production .gitignore created." -ForegroundColor Green
 !/docs/results/
 !/docs/architecture/
 !/docs/guides/
+
+# Desktop application runtime data
+/.venv_app/
+/app_data/
+
+# Desktop alpha privacy exclusions
+/.venv_app/
+/app_data/
+/backup/
+/logs/
+/datasets/
+/processed/
+/outputs/
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-wal
+*.db-shm
+*.pt
+*.pth
+*.npy
+*.npz
+*.zip
+.env
+.env.*
+*.pem
+*.key
+__pycache__/

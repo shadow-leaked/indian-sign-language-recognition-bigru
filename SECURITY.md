@@ -1,4 +1,4 @@
-﻿# Security Policy
+# Security Policy
 
 ## Project Status
 
@@ -56,3 +56,20 @@ GitHub: https://github.com/shadow-leaked
 
 Security scanning does not guarantee the absence of vulnerabilities.
 The software is provided under the MIT License without warranty.
+
+## Desktop v2.0.0-alpha security limitations
+
+- This release is experimental research software.
+- Protobuf 4.25.9 retains advisory PYSEC-2026-1805 because
+  MediaPipe 0.10.21 requires protobuf below version 5.
+- PyTorch and TorchVision CPU builds were not covered by
+  the dependency scanner.
+- Only trusted datasets and model checkpoints should be used.
+- Local administrator PIN protection is not an operating
+  system security boundary.
+- Candidate models are not automatically deployed.
+- Independent signer-disjoint evaluation, complete functional
+  validation and actual fine-tuning remain outstanding.
+- The source scan reported 23 low-severity findings and
+  no medium- or high-severity findings.
+- Automated checks do not guarantee complete security.

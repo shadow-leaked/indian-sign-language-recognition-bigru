@@ -1,4 +1,16 @@
-﻿# Model Card
+<!-- ISL VISUAL SUITE START -->
+
+<div align="center">
+
+![Bidirectional GRU](docs/assets/visual-suite/model_card.svg)
+
+[Home](README.md) · [Dataset](DATASET.md) · [Results](docs/results/README.md) · [Guide](docs/guides/desktop-v2.md) · [Security](SECURITY.md) · [References](REFERENCES.md) · [Changes](docs/guides/desktop-v2-changelog.md)
+
+</div>
+
+<!-- ISL VISUAL SUITE END -->
+
+# Model Card
 
 ## Model Identity
 

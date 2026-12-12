@@ -1,4 +1,16 @@
-﻿# Dataset Attribution and Documentation
+<!-- ISL VISUAL SUITE START -->
+
+<div align="center">
+
+![Dataset & vocabulary](docs/assets/visual-suite/dataset.svg)
+
+[Home](README.md) · [Model](MODEL_CARD.md) · [Results](docs/results/README.md) · [Guide](docs/guides/desktop-v2.md) · [Security](SECURITY.md) · [References](REFERENCES.md) · [Changes](docs/guides/desktop-v2-changelog.md)
+
+</div>
+
+<!-- ISL VISUAL SUITE END -->
+
+# Dataset Attribution and Documentation
 
 ## INCLUDE Dataset
 

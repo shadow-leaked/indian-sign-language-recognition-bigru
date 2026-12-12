@@ -1,4 +1,16 @@
-﻿# Performance Evaluation Gallery
+<!-- ISL VISUAL SUITE START -->
+
+<div align="center">
+
+![Research performance](../assets/visual-suite/docs-results-readme.svg)
+
+[Home](../../README.md) · [Dataset](../../DATASET.md) · [Model](../../MODEL_CARD.md) · [Guide](../guides/desktop-v2.md) · [Security](../../SECURITY.md) · [References](../../REFERENCES.md) · [Changes](../guides/desktop-v2-changelog.md)
+
+</div>
+
+<!-- ISL VISUAL SUITE END -->
+
+# Performance Evaluation Gallery
 
 **Real-Time Indian Sign Language Recognition Using MediaPipe and Optimized BiGRU**
 

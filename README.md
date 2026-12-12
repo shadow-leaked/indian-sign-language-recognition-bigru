@@ -1,3 +1,15 @@
+<!-- ISL VISUAL SUITE START -->
+
+<div align="center">
+
+![ISL Recognition](docs/assets/visual-suite/readme.svg)
+
+[Dataset](DATASET.md) · [Model](MODEL_CARD.md) · [Results](docs/results/README.md) · [Guide](docs/guides/desktop-v2.md) · [Security](SECURITY.md) · [References](REFERENCES.md) · [Changes](docs/guides/desktop-v2-changelog.md)
+
+</div>
+
+<!-- ISL VISUAL SUITE END -->
+
 <p align="center">
 
 ![Repository visits](https://laobi.icu/badge?page_id=shadow-leaked.indian-sign-language-recognition-bigru&left_text=Repository%20Visits&left_color=%2330254A&right_color=%237C3AED&logo=github)
@@ -74,3 +86,56 @@ Feedback landmarks are saved locally only after consent. Raw video is not persis
 **Aribam Aditya Sharma** · [GitHub](https://github.com/shadow-leaked) · [Portfolio](https://noirxgaruda.rjsblog.in/)
 
 Original source code is MIT licensed. Third-party datasets, models and libraries retain their respective terms. See [citation metadata](CITATION.cff).
+
+## Feature guide
+
+| Workspace | Available functionality | Scope |
+|---|---|---|
+| Recognition | Camera preview, manual capture, confidence, experimental continuous mode | Isolated signs only |
+| Active learning | Consent, correction, approval and rejection | Local landmark feedback |
+| Models | Administrator-controlled fine-tuning, candidate metrics | Experimental; no automatic promotion |
+| Analytics | Process CPU/RAM, historical metrics, PDF/CSV/JSON exports | Aggregate research reports |
+| Sign library | Searchable grouped vocabulary | 40 classes |
+| History and settings | Local records, dark/light theme | Local desktop |
+
+## Recognition and learning pipeline
+
+```mermaid
+flowchart LR
+ A[Webcam] --> B[MediaPipe landmarks]
+ B --> C[32 x 141 sequence]
+ C --> D[BiGRU classifier]
+ D --> E[Prediction and confidence]
+ E --> F[Consented feedback]
+ F --> G[Administrator review]
+ G --> H[Training with original replay]
+ H --> I[Experimental candidate]
+```
+
+## Vocabulary coverage
+
+| Category | Classes |
+|---|---:|
+| Animals | 8 |
+| Colours | 11 |
+| Pronouns | 8 |
+| Greetings and expressions | 9 |
+| Time | 4 |
+
+## Research gallery
+
+| Optimized confusion matrix | Training curves |
+|---|---|
+| ![Confusion matrix](docs/results/optimized/confusion_matrix.png) | ![Training curves](docs/results/optimized/training_curves.png) |
+
+[Explore all research charts](docs/results/README.md).
+
+## Research roadmap
+
+- [x] Isolated sign baseline and optimized validation experiment
+- [x] Desktop recognition and local feedback workflow
+- [x] Experimental fine-tuning implementation and report exports
+- [ ] Independent signer-disjoint evaluation
+- [ ] End-to-end webcam parity and performance validation
+- [ ] Actual adaptive training and candidate deployment validation
+- [ ] Portable installer and fresh-machine setup validation

@@ -1,3 +1,15 @@
+<!-- ISL VISUAL SUITE START -->
+
+<div align="center">
+
+![Desktop workflow](../assets/visual-suite/docs-guides-desktop-v2.svg)
+
+[Home](../../README.md) · [Dataset](../../DATASET.md) · [Model](../../MODEL_CARD.md) · [Results](../results/README.md) · [Security](../../SECURITY.md) · [References](../../REFERENCES.md) · [Changes](desktop-v2-changelog.md)
+
+</div>
+
+<!-- ISL VISUAL SUITE END -->
+
 # Desktop alpha setup
 
 Use the existing verified Python 3.12 CPU ML environment `.venv` and desktop environment `.venv_app`. The latter currently references the former through a local .pth file; this is not a portable standalone installation. For a fresh setup, install the repository ML requirements with the appropriate official CPU PyTorch distribution, then install `requirements-app.txt` into the same environment or configure a separate desktop environment. Fresh installation has not been independently validated.

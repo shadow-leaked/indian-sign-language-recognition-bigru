@@ -1,4 +1,16 @@
-﻿# Academic References and Acknowledgments
+<!-- ISL VISUAL SUITE START -->
+
+<div align="center">
+
+![Research foundations](docs/assets/visual-suite/references.svg)
+
+[Home](README.md) · [Dataset](DATASET.md) · [Model](MODEL_CARD.md) · [Results](docs/results/README.md) · [Guide](docs/guides/desktop-v2.md) · [Security](SECURITY.md) · [Changes](docs/guides/desktop-v2-changelog.md)
+
+</div>
+
+<!-- ISL VISUAL SUITE END -->
+
+# Academic References and Acknowledgments
 
 ## Dataset
 

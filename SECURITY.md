@@ -1,3 +1,15 @@
+<!-- ISL VISUAL SUITE START -->
+
+<div align="center">
+
+![Privacy & security](docs/assets/visual-suite/security.svg)
+
+[Home](README.md) · [Dataset](DATASET.md) · [Model](MODEL_CARD.md) · [Results](docs/results/README.md) · [Guide](docs/guides/desktop-v2.md) · [References](REFERENCES.md) · [Changes](docs/guides/desktop-v2-changelog.md)
+
+</div>
+
+<!-- ISL VISUAL SUITE END -->
+
 # Security Policy
 
 ## Project Status

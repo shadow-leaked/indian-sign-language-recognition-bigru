@@ -241,6 +241,9 @@ class Backend(QObject):
 def main():
     QQuickStyle.setStyle("Basic")
     app=QGuiApplication(sys.argv); app.setApplicationName(metadata.APP_NAME); app.setOrganizationName(metadata.DEVELOPER); app.setApplicationVersion(metadata.APP_VERSION)
+    # ISL monogram branding
+    from PySide6.QtGui import QIcon
+    app.setWindowIcon(QIcon(str(Path(__file__).resolve().parent / "assets" / "branding" / "isl.ico")))
     preview=Preview(); backend=Backend(preview); engine=QQmlApplicationEngine(); engine.addImageProvider('camera',preview); engine.rootContext().setContextProperty('backend',backend)
     timer=QTimer(); timer.timeout.connect(backend.frame.emit); timer.timeout.connect(backend.changed.emit); timer.start(100)
     metrics_timer=QTimer(); metrics_timer.timeout.connect(backend.updateMetrics); metrics_timer.start(1000)

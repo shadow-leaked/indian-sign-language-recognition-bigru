@@ -186,3 +186,7 @@ Write-Host "Production .gitignore created." -ForegroundColor Green
 *.pem
 *.key
 __pycache__/
+# ISL private release records
+[Cc][Hh][Aa][Nn][Gg][Ee][Ll][Oo][Gg].[Mm][Dd]
+ISL-receipt-*.json
+ISL_Private*.zip

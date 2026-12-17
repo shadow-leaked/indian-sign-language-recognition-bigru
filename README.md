@@ -1,141 +1,93 @@
-<!-- ISL VISUAL SUITE START -->
+# ISL Recognition
 
-<div align="center">
+![Version](https://img.shields.io/badge/2.0.0--alpha-Midnight_Violet-6D28D9) ![Platform](https://img.shields.io/badge/Windows-x64-2563EB) ![Classes](https://img.shields.io/badge/ISL-40_signs-087F73)
 
-![ISL Recognition](docs/assets/visual-suite/readme.svg)
+**Real-time Indian Sign Language recognition using MediaPipe and a bidirectional GRU**
 
-[Dataset](DATASET.md) · [Model](MODEL_CARD.md) · [Results](docs/results/README.md) · [Guide](docs/guides/desktop-v2.md) · [Security](SECURITY.md) · [References](REFERENCES.md) · [Changes](docs/guides/desktop-v2-changelog.md)
+[Setup](#windows-setup) · [Using the app](#using-the-app) · [Results](#research-results) · [Privacy](#privacy-and-agreements) · [Credits](#credits)
 
-</div>
+ISL Recognition classifies individual signs from a webcam on a Windows PC. Its PySide6 interface supports manual capture and experimental repeated recognition. It does not translate continuous sentences.
 
-<!-- ISL VISUAL SUITE END -->
+## 2.0.0-alpha · Midnight Violet
 
-<p align="center">
+| Change | What you see |
+|---|---|
+| Added | First-run private test agreement, terms viewer and local receipt export |
+| Improved | Separate cards for your installed version, release notes, downloads and update settings |
+| Fixed | Long status messages and saved file paths wrap inside the Updates panel |
 
-![Repository visits](https://laobi.icu/badge?page_id=shadow-leaked.indian-sign-language-recognition-bigru&left_text=Repository%20Visits&left_color=%2330254A&right_color=%237C3AED&logo=github)
+## Windows setup
 
-</p>
+Use the Windows source bundle with 64-bit Python 3.12, a webcam and a writable folder. Setup needs internet access for Python dependencies. The source alone cannot run recognition without the authorized model.
 
-<div align="center">
+1. Place the trusted checkpoint at `outputs/optimized/v2/full_best.pt`.
+2. Run the following commands from the project root. Wait for setup to finish successfully before launching.
 
-<img src="docs/assets/desktop-v2-banner.svg" alt="ISL Recognition — desktop research application" width="100%" />
+```powershell
+Get-FileHash .\outputs\optimized\v2\full_best.pt -Algorithm SHA256
+.\Install.cmd
+```
 
-[![Release](https://img.shields.io/badge/version-2.0.0--alpha-8B5CF6)](docs/guides/desktop-v2-changelog.md) [![Python](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/) [![Qt](https://img.shields.io/badge/UI-Qt%20Quick-41CD52)](https://www.qt.io/) [![License](https://img.shields.io/badge/license-MIT-64748B)](LICENSE)
+Expected SHA-256 is `20ff29de187fb67eb5c0fe46676b295f1289bcf212988ea42ebba4f3c7a93bf0`. Stop on a mismatch.
 
-**CPU-first Indian Sign Language recognition · Research prototype**
+```powershell
+& ".\ISL Recognition.cmd"
+```
 
-[Overview](#overview) · [Results](#research-results) · [Run locally](#run-locally) · [Limitations](#limitations) · [Developer](#developer)
+Setup uses `.venv_release`. A second PC needs its own setup and authorized model. Keep Windows protections enabled. Check local runtime logs in `logs/` for startup errors. Remove matching shortcuts with `Remove-Shortcuts.cmd`.
 
-</div>
+## Using the app
 
-## Overview
+| Workspace | Task |
+|---|---|
+| Recognition | Start the camera, frame your shoulders and hands, then start and end a manual capture. Continuous mode repeats predictions experimentally. |
+| Sign library | Browse animals (8), colours (11), pronouns (8), greetings and expressions (9), and time (4). |
+| History and Analytics | Inspect feedback records, runtime statistics and prediction confidence. Confidence can be misleading on unfamiliar signs. |
+| Learning centre and Models | Administrators review feedback, inspect candidates and export research summaries. Training needs approved examples and original replay data. Feedback does not replace the active model automatically. |
+| Settings and About | Switch between light and dark themes and view project details. |
+| Updates | Review this build, check GitHub, inspect notes, download compatible packages and export an agreement receipt. |
 
-ISL Recognition combines MediaPipe landmark extraction, a bidirectional GRU classifier and a PySide6 / Qt Quick desktop interface for recognizing 40 isolated Indian Sign Language classes. It supports manual capture, experimental rolling-window recognition, consent-based feedback, administrator review and experimental fine-tuning. Candidate models are not automatically deployed.
+**Shortcuts** · Space toggles manual capture while the camera is active · Ctrl+Shift+C toggles the camera · Ctrl+R clears the result · Ctrl+T switches themes · Ctrl+Q quits.
 
-<img src="docs/assets/desktop-v2-pipeline.svg" alt="Camera to landmarks to BiGRU to recognition and reviewed feedback" width="100%" />
+### Update controls
+
+Startup checks and automatic downloads are optional. The preview setting includes prerelease builds. The updater checks [GitHub Releases](https://github.com/shadow-leaked/indian-sign-language-recognition-bigru/releases) and verifies compatible ZIP downloads against the supplied SHA-256 digest. Files stay in the update cache. Installation is manual.
 
 ## Research results
 
-<img src="docs/assets/desktop-v2-results.svg" alt="Control and optimized validation accuracy and macro F1" width="100%" />
-
-| Metric | Control validation | Optimized validation |
-|---|---:|---:|
-| Accuracy | 87.07% | 90.52% |
-| Macro F1 | 87.57% | 90.60% |
-| Correct predictions | 101/116 | 105/116 |
-
-800 clips, 40 classes; train/validation/test: 568/116/116. The optimized checkpoint was selected on historical validation data. The earlier baseline test accuracy was 85.34% (99/116); this is not a like-for-like comparison with validation accuracy. CPU synthetic-input inference: median 2.77 ms, P95 3.55 ms, excluding capture and landmark extraction.
-
-[Full research results](docs/results/README.md) · [Dataset](DATASET.md) · [Model card](MODEL_CARD.md) · [References](REFERENCES.md)
-
-## Desktop application
-
-| Workspace | Function |
-|---|---|
-| Recognition | Webcam capture, predictions and confidence |
-| Active learning | Consented landmark feedback and administrator review |
-| Analytics | Historical results, process telemetry and aggregate exports |
-| Models | Experimental fine-tuning and candidate inspection |
-| Sign library | Searchable, categorized vocabulary |
-| History / Settings | Local records and appearance controls |
-
-## Run locally
-
-Windows PowerShell, Python 3.12, CPU PyTorch and a webcam. The original ML environment and desktop dependencies must be available. See [desktop setup](docs/guides/desktop-v2.md) for setup and artifact prerequisites.
-
-```powershell
-& ".\.venv_app\Scripts\python.exe" -m app.main
-# Or use the logged launcher:
-.\launch_app.ps1
-```
-
-## Privacy and security
-
-Feedback landmarks are saved locally only after consent. Raw video is not persisted by the feedback workflow. The local administrator PIN is not an operating-system security boundary. Keep app data, logs, datasets and checkpoints outside Git. See [security policy](SECURITY.md) and [desktop security notes](docs/guides/desktop-v2.md#security).
-
-## Limitations
-
-- Isolated sign classification, not continuous sentence translation.
-- Signer-disjoint generalization and webcam preprocessing parity are not established.
-- Confidence scores are uncalibrated; historical validation is not independent deployment evidence.
-- Fine-tuning and candidate deployment require further validation; automatic deployment is disabled.
-- Alpha software; not a production accessibility or safety-critical system.
-
-## Developer
-
-**Aribam Aditya Sharma** · [GitHub](https://github.com/shadow-leaked) · [Portfolio](https://noirxgaruda.rjsblog.in/)
-
-Original source code is MIT licensed. Third-party datasets, models and libraries retain their respective terms. See [citation metadata](CITATION.cff).
-
-## Feature guide
-
-| Workspace | Available functionality | Scope |
-|---|---|---|
-| Recognition | Camera preview, manual capture, confidence, experimental continuous mode | Isolated signs only |
-| Active learning | Consent, correction, approval and rejection | Local landmark feedback |
-| Models | Administrator-controlled fine-tuning, candidate metrics | Experimental; no automatic promotion |
-| Analytics | Process CPU/RAM, historical metrics, PDF/CSV/JSON exports | Aggregate research reports |
-| Sign library | Searchable grouped vocabulary | 40 classes |
-| History and settings | Local records, dark/light theme | Local desktop |
-
-## Recognition and learning pipeline
-
 ```mermaid
 flowchart LR
- A[Webcam] --> B[MediaPipe landmarks]
- B --> C[32 x 141 sequence]
- C --> D[BiGRU classifier]
- D --> E[Prediction and confidence]
- E --> F[Consented feedback]
- F --> G[Administrator review]
- G --> H[Training with original replay]
- H --> I[Experimental candidate]
+ A[Camera] --> B[MediaPipe]
+ B --> C[32 frames × 141 features]
+ C --> D[BiGRU]
+ D --> E[Sign and confidence]
+ E -->|Separate consent| F[Local feedback]
+ F --> G[Admin review]
 ```
 
-## Vocabulary coverage
+**INCLUDE subset** · 800 videos · 40 classes · 568 training · 116 validation · 116 test
 
-| Category | Classes |
-|---|---:|
-| Animals | 8 |
-| Colours | 11 |
-| Pronouns | 8 |
-| Greetings and expressions | 9 |
-| Time | 4 |
+| Validation metric | Control | Optimized v2 | Change |
+|---|---:|---:|---:|
+| Accuracy | 87.07% | **90.52%** | +3.45 points |
+| Macro F1 | 87.57% | **90.60%** | +3.03 points |
 
-## Research gallery
+The earlier retrained baseline scored 85.34% accuracy and 84.42% macro F1 on 116 held-out test clips. Those figures describe a different model and split from the validation table. The split is video-level. Performance on unseen signers and live webcams remains unverified.
 
-| Optimized confusion matrix | Training curves |
+| Validation confusion matrix | Training curves |
 |---|---|
-| ![Confusion matrix](docs/results/optimized/confusion_matrix.png) | ![Training curves](docs/results/optimized/training_curves.png) |
+| ![Confusion matrix](docs/results/optimized/confusion_matrix.png) | ![Training history](docs/results/optimized/training_curves.png) |
 
-[Explore all research charts](docs/results/README.md).
+## Privacy and agreements
 
-## Research roadmap
+The first-run agreement records a random ID, time, app version and terms revision and hash under `%LOCALAPPDATA%\ISL Recognition\agreements`. Declining exits. Deleting the receipt or changing the terms triggers another prompt. Export creates a local copy. The app does not transmit receipts.
 
-- [x] Isolated sign baseline and optimized validation experiment
-- [x] Desktop recognition and local feedback workflow
-- [x] Experimental fine-tuning implementation and report exports
-- [ ] Independent signer-disjoint evaluation
-- [ ] End-to-end webcam parity and performance validation
-- [ ] Actual adaptive training and candidate deployment validation
-- [ ] Portable installer and fresh-machine setup validation
+Camera processing is local. Feedback saves normalized landmarks and prediction or correction details with separate consent. Raw video is excluded. GitHub receives ordinary network requests during update checks and downloads.
+
+## Credits
+
+**Developer and publisher** · [Aribam Aditya Sharma](https://github.com/shadow-leaked)
+
+- [INCLUDE](https://github.com/AI4Bharat/INCLUDE) by Advaith Sridhar, Rohith Gandhi Ganesan, Pratyush Kumar and Mitesh M. Khapra, ACM Multimedia 2020. [Dataset mirror](https://huggingface.co/datasets/manojkumarcs/INCLUDE_Dataset).
+- [MediaPipe](https://github.com/google-ai-edge/mediapipe) · [PyTorch](https://pytorch.org/) · [OpenCV](https://opencv.org/) · [Qt for Python](https://doc.qt.io/qtforpython-6/)
+- [MIT licence](LICENSE) for original source. Dataset, checkpoint and third-party rights are separate.

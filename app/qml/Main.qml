@@ -35,14 +35,14 @@ ApplicationWindow {
  Label { text: "ISL / RECOGNITION"; color: root.accent; font.bold: true; font.pixelSize: 17 }
  Note { text: "2.0.0-alpha  •  LOCAL" }
  Item { Layout.preferredHeight: 18 }
- Repeater { model: ["Recognition", "Sign library", "History", "Analytics", "Learning centre", "Models", "Settings", "About"]
+ Repeater { model: ["Recognition", "Sign library", "History", "Analytics", "Learning centre", "Models", "Settings", "About", "Updates"]
  delegate: Action { required property string modelData; required property int index; text: modelData; Layout.fillWidth: true; highlighted: root.page===index; onClicked: root.page=index } }
  Item { Layout.preferredHeight: 12 }
  Panel {
  Layout.fillWidth: true; implicitHeight: guide.implicitHeight+20
  ColumnLayout { id: guide; anchors.fill: parent; anchors.margins: 10
  Action { id: guideToggle; checkable: true; checked: true; text: checked ? "Hide quick guide" : "Show quick guide"; Layout.fillWidth: true }
- Note { visible: guideToggle.checked; text: ["Start camera. Keep hands visible. Press Space to capture one sign, then Space to finish. Review the result.","Browse categories or search by sign name. Only the listed signs are supported.","Review saved, consented feedback. Ask the administrator to withdraw a sample.","FPS and processing time are live measurements. Validation metrics are historical.","Set or enter the administrator PIN. Review samples and approve or reject them. Approval does not train the model.","Inspect the current model. Promotion is disabled until independent evaluation.","Choose your theme. Space captures; Ctrl+R clears; Ctrl+Shift+C toggles camera.","View application identity, key results, privacy and developer links."][root.page] }
+ Note { visible: guideToggle.checked; text: ["Start camera. Keep hands visible. Press Space to capture one sign, then Space to finish. Review the result.","Browse categories or search by sign name. Only the listed signs are supported.","Review saved, consented feedback. Ask the administrator to withdraw a sample.","FPS and processing time are live measurements. Validation metrics are historical.","Set or enter the administrator PIN. Review samples and approve or reject them. Approval does not train the model.","Inspect the current model. Promotion is disabled until independent evaluation.","Choose your theme. Space captures; Ctrl+R clears; Ctrl+Shift+C toggles camera.","View application identity, key results, privacy and developer links.","Check GitHub releases and download compatible update packages."][root.page] }
  }
  }
  Note { text: "Designed & developed by" }
@@ -52,7 +52,7 @@ ApplicationWindow {
  }
  ColumnLayout {
  Layout.fillWidth: true; Layout.fillHeight: true; spacing: 16
- RowLayout { Layout.fillWidth: true; Heading { text: ["Live recognition","Sign library","Feedback history","Runtime analytics","Learning centre","Model registry","Settings","About"][root.page] }
+ RowLayout { Layout.fillWidth: true; Heading { text: ["Live recognition","Sign library","Feedback history","Runtime analytics","Learning centre","Model registry","Settings","About","Updates"][root.page] }
  Item { Layout.fillWidth: true }
  Action { text: (backend ? backend.dark : true) ? "Light theme" : "Dark theme"; onClicked: backend.toggleTheme() } }
  StackLayout {
@@ -242,6 +242,89 @@ ApplicationWindow {
  Note { text: "Copyright © 2026 Aribam Aditya Sharma · MIT (original code). Third-party licences apply." }
  Action { text: "Open source repository"; onClicked: Qt.openUrlExternally("https://github.com/shadow-leaked/indian-sign-language-recognition-bigru") }
  Action { text: "Developer portfolio"; onClicked: Qt.openUrlExternally("https://noirxgaruda.rjsblog.in/") }
+ }
+ }
+ ScrollView {
+ id: updateScroll; clip: true; contentWidth: availableWidth
+ ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+ ScrollBar.vertical.policy: ScrollBar.AsNeeded
+ ColumnLayout {
+ width: Math.max(0,updateScroll.availableWidth-8); spacing: 14
+ Panel {
+ Layout.fillWidth: true; implicitHeight: versionInfo.implicitHeight+28
+ ColumnLayout {
+ id: versionInfo; anchors.fill: parent; anchors.margins: 14; spacing: 10
+ Label { text: "INSTALLED   /   PRIVATE TEST"; color: root.accent; font.bold: true; font.letterSpacing: 1.5; font.pixelSize: 12 }
+ Heading { text: "Midnight Violet"; font.pixelSize: 29 }
+ Label { text: "ISL Recognition   •   " + updates.installedVersion; color: root.ink; font.pixelSize: 16 }
+
+ RowLayout {
+ Layout.fillWidth: true
+ Action { text: "Check for updates"; highlighted: true; Layout.fillWidth: true; enabled: !updates.busy; onClicked: updates.checkNow() }
+ Action { text: "GitHub releases"; onClicked: Qt.openUrlExternally("https://github.com/shadow-leaked/indian-sign-language-recognition-bigru/releases") }
+ }
+ Note { text: updates.status; wrapMode: Text.Wrap; textFormat: Text.PlainText }
+ ProgressBar { Layout.fillWidth: true; visible: updates.busy; indeterminate: updates.progress===0; from: 0; to: 100; value: updates.progress }
+ }
+ }
+ Panel {
+ visible: updates.latestVersion.length>0
+ Layout.fillWidth: true; implicitHeight: newRelease.implicitHeight+28
+ ColumnLayout {
+ id: newRelease; anchors.fill: parent; anchors.margins: 14; spacing: 10
+ Heading { text: updates.latestVersion; textFormat: Text.PlainText }
+ Note { text: "Published: " + updates.releaseDate; textFormat: Text.PlainText }
+ Note { visible: updates.assetSize.length>0; text: "Package size: " + updates.assetSize }
+ Action { text: "Download update"; Layout.fillWidth: true; highlighted: true; enabled: updates.canDownload; onClicked: updates.downloadUpdate() }
+ Note { visible: updates.savedFile.length>0; wrapMode: Text.Wrap; text: "Saved: " + updates.savedFile; textFormat: Text.PlainText }
+ Label { text: "Release notes"; color: root.ink; font.bold: true }
+ Note { text: updates.releaseNotes; textFormat: Text.PlainText; wrapMode: Text.Wrap; Layout.fillWidth: true }
+ }
+ }
+ Panel {
+ Layout.fillWidth: true; implicitHeight: highlights.implicitHeight+40
+ ColumnLayout {
+ id: highlights; anchors.fill: parent; anchors.margins: 20; spacing: 14
+ Heading { text: "What’s new in this build"; font.pixelSize: 20 }
+ Repeater {
+ model: [
+ {tag:"Added", body:"Review the private test terms and export your acceptance receipt from this page."},
+ {tag:"Improved", body:"The installed version and available GitHub release now appear in separate cards."},
+ {tag:"Fixed", body:"Long download paths and status messages wrap inside the update panel."}
+ ]
+ delegate: RowLayout {
+ required property var modelData
+ Layout.fillWidth: true; spacing: 12
+ Label { text: modelData.tag; color: root.accent; font.bold: true; Layout.preferredWidth: 88; Layout.alignment: Qt.AlignTop }
+ Note { text: modelData.body; color: root.ink }
+ }
+ }
+ }
+ }
+ Panel {
+ Layout.fillWidth: true; implicitHeight: updatePrefs.implicitHeight+28
+ ColumnLayout {
+ id: updatePrefs; anchors.fill: parent; anchors.margins: 14; spacing: 8
+ Heading { text: "Update preferences" }
+ Switch { text: "Include preview releases"; checked: updates.preview; enabled: !updates.busy; onToggled: updates.setPreview(checked) }
+ Switch { text: "Automatically check at startup"; checked: updates.autoCheck; onToggled: updates.setAutoCheck(checked) }
+ Switch { text: "Automatically download compatible updates"; checked: updates.autoDownload; onToggled: updates.setAutoDownload(checked) }
+ Note { text: "Checking connects to GitHub. No recognition history, model data or feedback is uploaded." }
+ }
+ }
+ Panel {
+ Layout.fillWidth: true; implicitHeight: receiptPanel.implicitHeight+32
+ ColumnLayout {
+ id: receiptPanel; anchors.fill: parent; anchors.margins: 16
+ Heading { text: "Private test agreement"; font.pixelSize: 19 }
+ Note { text: "Receipt stored locally. Export saves a copy without sending it." }
+ RowLayout {
+ Action { text: "Read terms"; onClicked: agreement.reviewTerms() }
+ Action { text: "Export receipt"; onClicked: agreement.exportReceipt() }
+ }
+ }
+ }
+ Note { text: "Downloads are saved as ZIP files. Installation is manual." }
  }
  }
  }

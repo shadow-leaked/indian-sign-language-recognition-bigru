@@ -9,7 +9,7 @@ def main():
     log = log_path("ISL_RUNTIME")
     try:
         with log.open("w", encoding="utf-8") as handle:
-            handle.write("ISL Recognition 2.0.0-alpha | Aribam Aditya Sharma\n")
+            handle.write("ISL Recognition " + str(__import__("runpy").run_path(str(ROOT / "app/metadata.py"))["APP_VERSION"]) + " | Aribam Aditya Sharma\n")
             handle.write("Started: " + datetime.now().isoformat() + "\n")
             handle.flush()
             try:

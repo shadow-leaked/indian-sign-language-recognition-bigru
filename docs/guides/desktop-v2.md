@@ -25,3 +25,7 @@ The December 12, 2026 local audit reported protobuf 4.25.9 advisory PYSEC-2026-1
 ## Analytics
 
 Repository maintainers can view GitHub Insights > Traffic. No third-party visitor tracker is embedded. Geographic analytics on a separate project website should be aggregate, privacy-disclosed and treated as approximate.
+
+## Violet Voice: offline voice output
+
+Version 2.0.0-alpha.2. Start recognition muted; set Voice output ON to speak accepted predictions. OFF stops and mutes sound. [Speech controls](voice-output.md).

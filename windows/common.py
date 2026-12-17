@@ -91,7 +91,7 @@ foreach ($folder in @($desktop, $programs)) {
     $s.Arguments = '"' + $launch + '"'
     $s.WorkingDirectory = $env:ISL_ROOT
     $s.IconLocation = $env:ISL_ICON + ',0'
-    $s.Description = 'ISL Recognition 2.0.0-alpha | Aribam Aditya Sharma'
+    $s.Description = 'ISL Recognition | Aribam Aditya Sharma'
     $s.Save()
     Write-Output "Shortcut: $path"
 '''

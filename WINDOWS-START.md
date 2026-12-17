@@ -34,3 +34,7 @@ Fresh installations begin without the developer's private feedback database, PIN
 - The dependency lock is a reproducibility snapshot, not a security certification. Earlier dependency audit limitations (including the protobuf compatibility/advisory issue) still apply. Do not publish as a security-verified production build without resolving or disclosing those findings.
 - Windows Smart App Control, Defender, Code Integrity, UAC and PowerShell policy are never changed by the upgrade.
 - Verify manual capture, experimental continuous recognition and consented feedback submission on Windows before a public release.
+
+## Violet Voice: offline voice output
+
+Version 2.0.0-alpha.2. Start recognition muted; set Voice output ON to speak accepted predictions. OFF stops and mutes sound. [Speech controls](docs/guides/voice-output.md).

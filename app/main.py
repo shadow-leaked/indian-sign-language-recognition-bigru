@@ -14,6 +14,7 @@ from app.core.recognition import GRUClassifier, feature_sequence
 
 from app.core.review import Review
 from app.core import reporting
+from app.core.speech import Speech
 import psutil, re
 
 class Preview(QQuickImageProvider):
@@ -36,7 +37,7 @@ class Backend(QObject):
         super().__init__(); self.preview=preview; self.stop=threading.Event(); self.lock=threading.Lock()
         self.thread=None; self.command=None; self.mode=False; self.recording=False; self.snapshot=None
         self._status='Camera inactive'; self._prediction='No prediction'; self._confidence=0.; self._fps=0.; self._latency=0.; self._revision=0; self._history=[]
-        self.settings=QSettings(); self._dark=self.settings.value('dark',True,type=bool)
+        self.settings=QSettings(); self.speech=Speech(self.settings,self); self.speech.changed.connect(self.changed.emit); self._speech_label=None; self._dark=self.settings.value('dark',True,type=bool)
         config.initialize_directories(); self.db=sqlite3.connect(config.DATABASE_PATH)
         self.db.execute('CREATE TABLE IF NOT EXISTS captures (id TEXT PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP, label TEXT, score REAL, feedback TEXT, corrected TEXT, landmarks BLOB)'); self.db.commit()
         self.result.connect(self.on_result); self.statusSignal.connect(self.on_status)
@@ -49,6 +50,17 @@ class Backend(QObject):
         self.review=Review(self.db); self._review_message=""
         self.refresh_history()
         self._report_message=""; self._runtime=""; self._progress=""; self._log_path=None; self._process=psutil.Process(); self._process.cpu_percent(None)
+    @Property(str, constant=True)
+    def appVersion(self): return metadata.APP_VERSION
+    @Property(str, constant=True)
+    def releaseName(self): return metadata.APP_RELEASE_NAME
+    @Property(QObject, constant=True)
+    def speechController(self): return self.speech
+    @Property(bool, notify=changed)
+    def canSpeak(self): return self._speech_label is not None and self.speech.available and self.speech.automatic
+    @Slot()
+    def speakPrediction(self):
+        if self.canSpeak: self.speech.say(self._speech_label)
     @Slot()
     def updateMetrics(self):
         self._runtime=f"Process CPU: {self._process.cpu_percent(None):.1f}% (100% = one core) | RAM: {self._process.memory_info().rss/1048576:.1f} MiB"
@@ -161,8 +173,8 @@ class Backend(QObject):
     @Slot()
     def toggleCamera(self):
         if self.training: return
-        if self.thread and self.thread.is_alive(): self.stop.set(); self.on_status('Stopping camera'); return
-        self.stop.clear(); self.snapshot=None; self.command=None; self.thread=threading.Thread(target=self.worker,daemon=True); self.thread.start(); self.changed.emit()
+        if self.thread and self.thread.is_alive(): self.speech.stop(); self._speech_label=None; self.stop.set(); self.on_status('Stopping camera'); return
+        self.speech.stop(); self._speech_label=None; self.stop.clear(); self.snapshot=None; self.command=None; self.thread=threading.Thread(target=self.worker,daemon=True); self.thread.start(); self.changed.emit()
     @Slot()
     def capture(self):
         if self.running:
@@ -172,7 +184,7 @@ class Backend(QObject):
         with self.lock: self.mode=value; self.command='reset'
     @Slot()
     def clear(self):
-        self.snapshot=None; self._prediction='No prediction'; self._confidence=0.; self.changed.emit()
+        self.speech.stop(); self._speech_label=None; self.snapshot=None; self._prediction='No prediction'; self._confidence=0.; self.changed.emit()
         with self.lock: self.command='reset'
     def worker(self):
         cap=None
@@ -220,7 +232,13 @@ class Backend(QObject):
     def on_result(self,data):
         label,score,x,elapsed,status=data; self._status=status; self._confidence=score; self._latency=elapsed
         self._prediction=(label if score>=config.CONFIDENCE_THRESHOLD else 'Uncertain: '+label) if label else status
-        self.snapshot=(uuid.uuid4().hex,label,score,x) if label else None; self.changed.emit()
+        self.snapshot=(uuid.uuid4().hex,label,score,x) if label else None
+        self._speech_label=label if label in self.labels and np.isfinite(score) and score>=config.CONFIDENCE_THRESHOLD else None
+        if not self.stop.is_set():
+            self.speech.recognized(self._speech_label, self.mode)
+        else:
+            self._speech_label=None
+        self.changed.emit()
     @Slot(str,str,bool)
     def feedback(self,kind,corrected,consent):
         if not self.snapshot or not consent or kind not in ('correct','incorrect'): return
@@ -231,6 +249,7 @@ class Backend(QObject):
     def refresh_history(self):
         self._history=[f'{t} | {l} | {s:.1%} | {f}: {c}' for t,l,s,f,c in self.db.execute('SELECT created,label,score,feedback,corrected FROM captures ORDER BY created DESC LIMIT 200')]; self.changed.emit()
     def close(self):
+        self.speech.stop()
         if self.training:
             self.training_process.terminate(); self.training_process.wait(timeout=10)
         if self.training_log: self.training_log.close()

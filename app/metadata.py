@@ -1,7 +1,8 @@
 """Central application identity and release metadata."""
 
 APP_NAME = "ISL Recognition"
-APP_VERSION = "2.0.0-alpha"
+APP_VERSION = "2.0.0-alpha.2"
+APP_RELEASE_NAME = "Violet Voice"
 RELEASE_CHANNEL = "Alpha"
 
 PUBLISHER = "Aribam Aditya Sharma"

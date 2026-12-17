@@ -31,7 +31,7 @@ class Review:
             label,blob=row
             if label not in labels or not blob or len(blob)!=32*141*4: return 'Invalid sample.'
             x=np.frombuffer(blob,dtype='<f4').reshape(32,141)
-            if not np.isfinite(x).all() or np.maximum(x[:,138],x[:,139]).mean()<.25: return 'Insufficient landmark quality.'
+            if not np.isfinite(x).all() or not np.isin(x[:,138:], [0,1]).all() or np.maximum(x[:,138],x[:,139]).mean()<.25: return 'Insufficient landmark quality.'
             if self.db.execute("SELECT 1 FROM captures c JOIN reviews r ON c.id=r.capture_id WHERE c.id<>? AND c.landmarks=? AND r.state='approved'",(ident,blob)).fetchone(): return 'Duplicate approved sample.'
         with self.db:
             if state=='withdrawn':

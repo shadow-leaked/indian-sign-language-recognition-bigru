@@ -190,3 +190,9 @@ __pycache__/
 [Cc][Hh][Aa][Nn][Gg][Ee][Ll][Oo][Gg].[Mm][Dd]
 ISL-receipt-*.json
 ISL_Private*.zip
+
+# Local-only academic handbook, release notes and upgrade backups
+/[Pp][Rr][Ii][Vv][Aa][Tt][Ee]_[Dd][Oo][Cc][Ss]/
+[Cc][Hh][Aa][Nn][Gg][Ee][Ll][Oo][Gg].[Mm][Dd]
+/backup/
+/logs/

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="ISL Recognition monogram">
+  <rect x="5" y="5" width="246" height="246" rx="54" fill="#171329" stroke="#514583" stroke-width="2"/>
+  <circle cx="128" cy="128" r="99" fill="none" stroke="#818CF8" stroke-width="5"/>
+  <g fill="#A78BFA">
+    <circle cx="128" cy="29" r="9"/><circle cx="227" cy="128" r="9"/>
+    <circle cx="128" cy="227" r="9"/><circle cx="29" cy="128" r="9"/>
+  </g>
+  <g fill="none" stroke="#C4B5FD" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M65 100 H91 M78 100 V156 M65 156 H91"/>
+    <path d="M149 104 C141 96 111 96 111 114 C111 130 151 124 151 142 C151 160 120 162 109 151"/>
+    <path d="M173 100 V156 H198"/>
+  </g>
+</svg>

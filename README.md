@@ -16,7 +16,7 @@
 
 [Quick start](#quick-start) · [Features](#application-workspace) · [Performance](#research-performance) · [Architecture](#architecture) · [Documentation](#documentation)
 
-
+[**95-class research**](#expanded-95-class-research) · [Research results](docs/research/RESULTS.md) · [Research startup](#95-class-research-startup-existing-local-research-checkout)
 
 </div>
 
@@ -27,6 +27,19 @@ A local, CPU-based research prototype that classifies **40 isolated Indian Sign 
 | 40 classes | 800 video clips | 90.52% validation accuracy | 87.93% held-out test accuracy |
 | :---: | :---: | :---: | :---: |
 | Five vocabulary groups | 32 frames × 141 features | Macro F1 90.60% | Macro F1 85.51% |
+
+### Research extension — 95 isolated signs
+
+The original 40-class Violet Voice application remains part of the project. The subsequent MCA research extends the vocabulary to 95 isolated signs and investigates signer and environmental distribution shifts using a separate experimental protocol.
+
+| Original application | Expanded research |
+| :--- | :--- |
+| 40 signs / 800 selected clips | 95 signs / 1,638 selected clips |
+| Optimized BiGRU, 141 features | Robust BiGRU, 399 features |
+| Video-level split; 87.93% test accuracy | Signer-disjoint test; 58.17% mean accuracy over three seeds |
+| Original public alpha release | Local research integration; no new packaged release declared |
+
+These are different datasets and evaluation protocols, not a direct head-to-head comparison. See [expanded research results](#expanded-95-class-research) for the matched 95-class experiments.
 
 ## Current build — Violet Voice
 
@@ -42,7 +55,14 @@ A local, CPU-based research prototype that classifies **40 isolated Indian Sign 
 
 The build changes presentation and speech handling, not model weights or data. The new UI requires Windows functional validation.
 
+### Subsequent research integration (December 2026)
+
+The table above describes the original `v2.0.0-alpha.2` release. The 95-class integration is a later local research development, not a replacement release or a new version number. Both checkpoints passed preflight on Windows. The standalone 95-class webcam test completed, and the latest desktop diagnostics verify three original-mode captures; an integrated 95-class capture remains to be verified.
+
 ## Quick start
+
+> [!NOTE]
+> The setup below is for the original 40-class release. For a clean historical source checkout, use `git switch --detach v2.0.0-alpha.2` after cloning and before running setup. For an existing dual-mode research checkout, see the separate research startup instructions below; do not change your validated Python environment or switch branches with uncommitted work merely to try the research mode.
 
 ### Requirements
 
@@ -81,6 +101,17 @@ For a developer with the existing compatible environment:
 
 The score is an uncalibrated model output, not a guaranteed probability of correctness. Continuous mode suppresses repeated accepted labels and resets after an uncertain result. It is experimental and does not segment natural sentences.
 
+### 95-class research startup (existing local research checkout)
+
+The source code alone is not a model bundle. A local authorised dataset, trained checkpoints and the frozen research configuration are required. The research `.venv` is separate from `.venv_release`.
+
+```powershell
+.\.venv\Scripts\python.exe .\run_logged.py -m app.core.robust_recognition
+.\.venv\Scripts\python.exe .\run_logged.py -m app.main
+```
+
+Stop the camera before selecting Robust BiGRU. Start it again, then use Capture sign for the automatic three-second clip. The confidence threshold is validation-calibrated, and rejected predictions are not spoken. Legacy feedback and candidate training are disabled in this mode. Follow the [95-class guide](docs/guides/robust-95.md) for prerequisites, verification and troubleshooting. The original release launcher is retained for its intended environment.
+
 ## Application workspace
 
 | Page | Purpose |
@@ -96,6 +127,8 @@ The score is an uncalibrated model output, not a guaranteed probability of corre
 | Updates | Installed build information, GitHub release checks, compatible digest-checked downloads and local agreement |
 
 **Keyboard:** Space capture · Ctrl+Shift+C camera · Ctrl+R clear · Ctrl+T theme · Ctrl+Q quit.
+
+The workspace and keyboard controls above describe the original release. The later research mode adds a model selector, automatic clip capture, calibrated confidence and timing readouts; original consent-based learning tools remain isolated from robust predictions. The original sign library should not be assumed to contain all 95 signs. See the [research integration guide](docs/guides/robust-95.md).
 
 ## Architecture
 
@@ -169,11 +202,139 @@ These figures refer to the optimized training/validation run, not the later held
 
 Historical pre-speech QA: 34 automated checks passed, 0 failed, 6 blocked; coverage was measured for Python application code in an isolated sandbox. This is not complete testing or a security certification. Live accuracy, unseen signers, environment shifts and this build's audible output have not been comprehensively validated.
 
+## Expanded 95-class research
+
+<img src="docs/research/visuals/hero.svg" alt="Research extension: 95 isolated signs, 1,638 videos and a 13.80 percentage-point matched-protocol accuracy gain" width="100%">
+
+**Real-Time Indian Sign Language Recognition Under Signer and Environmental Distribution Shifts** · MCA research snapshot, 26 December 2026.
+
+The original performance figures above remain the historical 40-class record. The following sections present the expanded research as a distinct stage of the same project. No new public release is declared.
+
+### The problem we investigate
+
+A sign recognizer can perform well when the training and test clips include the same signers, yet perform substantially worse on unfamiliar people or degraded camera footage. This project investigates that distribution shift explicitly. It pairs a reproducible 95-class isolated-sign research framework with a local Windows desktop prototype that converts accepted predictions to text and optionally speech.
+
+The aim is not to claim general-purpose ISL translation. It is to quantify the limits of a landmark-based classifier, improve its recognition under the tested shifts, and measure the practical cost of deployment.
+
+![Test accuracy for the video-level baseline, signer-disjoint baseline and robust model](docs/research/visuals/research-gap.svg)
+
+| Research milestone | Result |
+| :--- | ---: |
+| Selected INCLUDE videos / isolated sign classes | **1,638 / 95** |
+| Manually grouped signer IDs | **10** |
+| Video-level baseline, three-seed mean test accuracy | 85.32% |
+| Signer-disjoint baseline, three-seed mean test accuracy | 44.37% |
+| **Robust BiGRU, three-seed mean test accuracy** | **58.17%** |
+| Mean test macro-F1, original → robust | 38.22% → **51.32%** |
+| Feature transformation + model inference, mean | 3.46 ms |
+| Physical webcam capture rate, mean (3 trials) | 27.33 FPS |
+
+The 40.95 percentage-point baseline gap motivates signer-disjoint evaluation. The improved model recovers 13.80 points on that fixed signer-disjoint partition. The test clips differ between the two baseline protocols, so the gap is not a causal estimate of signer identity alone. The improved-model evaluation is a follow-up on the test partition previously examined during baseline development.
+
+### Research design
+
+![Training, validation and test partition composition](docs/research/visuals/dataset-split.svg)
+
+| Study | Design | What it establishes |
+| --- | --- | --- |
+| A · Historical baseline | 40 classes, 800 clips, video-level evaluation | Original application context |
+| B · Expanded baseline | 95 classes, video-level split, three training seeds | Reference performance with signer overlap |
+| C · Signer-independent baseline | 95 classes, disjoint signer IDs, three seeds | More challenging generalisation protocol |
+| D · Environmental stress | Five synthetic perturbations plus clean | Sensitivity to lighting, blur, resolution and noise |
+| E · Feature ablation | Control, handshape, motion, robust; validation | Select a candidate without ranking on test |
+| F · Frozen robust evaluation | Three seeds, clean and all five perturbations | Follow-up improvement and calibration |
+| G · Deployment verification | Model benchmark, 30 replay clips, 3 webcam captures | Timing, repeatability and functionality |
+
+All 95 classes are represented in each partition. Per-class counts are matched between B and C. Random seeds 2026–2028 change training initialisation and augmentation, not the signer partition. See [the data card](DATASET.md) and [experimental methodology](docs/research/METHODOLOGY.md).
+
+### The recognition engine
+
+![Robust BiGRU end-to-end architecture and feature dimensions](docs/research/visuals/architecture.svg)
+
+The original extractor converts a video into 32 uniformly sampled frames. MediaPipe Holistic provides 126 hand coordinates, 12 upper-body coordinates and three detection indicators. The robust representation preserves body-relative coordinates, adds wrist-relative hand shape and masked temporal differences, and standardises observed features with training-only statistics. A two-layer bidirectional GRU with 96 hidden units per direction, temporal mean pooling and a compact classification head predicts 95 classes.
+
+The final candidate contains 481,439 trainable parameters. Training uses mild spatial jitter, temporal warping and simulated hand-landmark dropout. Validation macro-F1 selects checkpoints. A temperature and rejection threshold are fitted only on validation outputs and kept frozen for test and deployment.
+
+| Representation | Input width | Role |
+| --- | ---: | --- |
+| Original / control | 141 | Raw coordinates and presence flags |
+| Handshape | 261 | Raw + wrist-relative hand shape |
+| Motion / robust | 399 | Raw + hand shape + temporal deltas + flags |
+
+Read the [architecture and implementation guide](docs/research/IMPLEMENTATION.md) for dimensions, training configuration, module boundaries and the annotation workflow.
+
+### Performance under environmental shifts
+
+![Matched seed 2026 environmental test accuracy](docs/research/visuals/environment.svg)
+
+| Condition | Original signer-disjoint | Robust BiGRU | Change (pp) |
+| --- | ---: | ---: | ---: |
+| Clean | 44.37% | 59.60% | +15.23 |
+| Low brightness | 39.40% | 58.28% | +18.87 |
+| High brightness | 44.37% | 61.26% | +16.89 |
+| Gaussian blur | 24.50% | 36.09% | +11.59 |
+| Low resolution | 29.47% | 31.46% | +1.99 |
+| Gaussian noise | 39.74% | 55.96% | +16.23 |
+
+*Matched seed 2026; 302 identical test clips per condition. Changes are computed from unrounded values. Robust models were evaluated across three seeds; baseline environmental evaluation used seed 2026 only.*
+
+Blur and low resolution remain severe weaknesses. The improved model is more accurate in every matched condition, but not necessarily less sensitive relative to its own clean accuracy. See [the full results](docs/research/RESULTS.md) for all seeds, macro-F1, tracking rates, confidence calibration and the validation ablation.
+
+### Confidence is not certainty
+
+![Raw and calibrated ECE, acceptance coverage and selective accuracy](docs/research/visuals/calibration.svg)
+
+The model can reject uncertain predictions instead of always returning a sign. On the clean signer-disjoint test set, the mean accepted accuracy is 77.15% at 57.73% coverage. This is a different metric from ordinary 58.17% closed-set accuracy: rejected predictions are excluded only from the selective metric. Temperature scaling improves mean expected calibration error from 29.97% to 5.93%; calibration may deteriorate under stronger shifts.
+
+### Violet Voice desktop application
+
+![Illustration of the local research desktop mode, not a screenshot](docs/research/visuals/desktop.svg)
+
+*Interface schematic; not an actual screenshot. The integrated 95-class capture flow still needs final diagnostic verification.*
+
+| Feature | Original mode | Robust research mode |
+| --- | --- | --- |
+| Vocabulary | 40 signs | 95 signs |
+| Capture | Manual start / finish; experimental rolling mode | Prompted three-second clip |
+| Confidence | Uncalibrated 75% threshold, landmark eligibility | Validation-calibrated 49.37% threshold |
+| Output | Text, optional local speech | Text, optional local speech; rejected signs not spoken |
+| Feedback | Explicit consent, local review, candidate training | Disabled to isolate 40-class records |
+| Environment | Original release or compatible developer environment | Validated research `.venv` with desktop dependencies |
+
+Violet Voice retains camera controls, a sign library, local review tools, settings, reporting and update-related views. The robust mode is a local research integration, not a general-purpose translator. The existing legacy launcher and release workflow have not been replaced. See the [new research desktop guide](docs/guides/robust-95.md), [original desktop guide](docs/guides/desktop-v2.md) and [Windows startup guide](WINDOWS-START.md).
+
+### Deployment evidence
+
+![CPU model, replay and webcam processing measurements](docs/research/visuals/latency.svg)
+
+| Benchmark | Measured result | Scope |
+| --- | ---: | --- |
+| Feature + model latency | 3.46 ms mean / 4.76 ms P95 | 200 timed windows, pre-extracted landmarks, 4 CPU threads |
+| Video replay | 1.542 s mean / 1.829 s P95 | 30 unpaced test clips, 100% offline prediction agreement |
+| Replay closed-set accuracy | 19/30 (63.33%) | Existing test subset; not additional independent data |
+| Webcam capture FPS | 27.33 | Three unlabelled movement captures |
+| Webcam post-capture processing | 1.129 s mean | Sampling, landmarks, feature transform and model |
+| Webcam capture-to-prediction | 4.185 s mean | Includes the deliberate three-second recording |
+
+The network is not the dominant compute bottleneck; landmark extraction is. Camera FPS is not recognition-update FPS. The webcam experiment verifies pipeline functionality, not the correctness of unfamiliar or unlabelled gestures. See [real-time evaluation](docs/research/REALTIME_EVALUATION.md).
+
+### Signer Studio
+
+<table><tr><td width="60%"><img src="docs/research/assets/studio_workspace.png" alt="Synthetic Signer Studio workspace demonstration" width="100%"></td><td><h3>Prepare the data with traceability.</h3><p>Offline video review, anonymous signer IDs, reference-assisted manual grouping, assignment confirmation, SQLite persistence and CSV exports.</p><p><strong>Privacy:</strong> demonstration imagery is synthetic. Real references and databases stay local.</p></td></tr></table>
+
+Signer Studio V5.8 is a local annotation utility, separate from the public recognition application. Its optional reference comparison is advisory and not treated as an independently validated identity classifier. See [the annotation implementation](docs/research/IMPLEMENTATION.md#signer-studio) for workflow and limitations.
+
+### Research scope and remaining validation
+
+The 95-class candidate is a clip-based isolated sign recognizer, not continuous sign-language translation. The signer-disjoint experiment uses one fixed manually grouped partition, and its test partition was previously examined for the original baseline. Severe blur and low resolution remain important weaknesses. The unlabelled webcam trials establish functionality, not recognition accuracy. Integrated 95-class desktop capture, speech and comprehensive regression checks are not yet confirmed. Further model training is not required for the present research scope.
+
 ## Privacy and distribution
 
 Camera frames are processed locally and are not saved by the app. Feedback landmarks and labels are stored only after separate consent; landmarks may still be sensitive. The local agreement receipt stays on the computer. No cloud speech service, microphone recording or cloud consent collection is present. Administrator PIN access is an application-level control, not OS-level isolation.
 
 Optional update checks and downloads contact GitHub; source update ZIPs are checked for size, permitted host and SHA-256 digest. The app does not automatically extract, execute or install an update. Use trusted sources. The consent database, checkpoints, raw dataset, feature arrays, logs and private notes are excluded from public distribution.
+
+The 95-class research uses the same local-first approach. Private signer grouping records, face references, original recordings, derived arrays, checkpoints, per-video predictions and execution logs remain outside public distribution. Research graphics and aggregate data are curated for publication; the synthetic Signer Studio screenshots are not participant photos. See [research evidence and publication safeguards](docs/research/EVIDENCE.md).
 
 ## Documentation
 
@@ -187,6 +348,21 @@ Optional update checks and downloads contact GitHub; source update ZIPs are chec
 - [Speech and voice controls](docs/guides/voice-output.md)
 - [Technical overview](docs/technical-overview.md)
 - [Windows source startup](WINDOWS-START.md)
+
+### Expanded research documentation
+
+| Document | Purpose |
+| --- | --- |
+| [Start here](START_HERE.md) | Reading paths for examiners, researchers and developers |
+| [Research progress](docs/research/PROJECT_PROGRESS.md) | Objectives, achievements and verification status |
+| [Methodology](docs/research/METHODOLOGY.md) | Signer-disjoint split, model design and experimental controls |
+| [Results](docs/research/RESULTS.md) | All seeds, environmental shifts, ablation and calibration |
+| [Implementation](docs/research/IMPLEMENTATION.md) | Research scripts, architecture and Signer Studio |
+| [Real-time evaluation](docs/research/REALTIME_EVALUATION.md) | Replay, webcam and latency evidence |
+| [95-class desktop guide](docs/guides/robust-95.md) | Local integration and test procedure |
+| [Research integration notes](docs/guides/research-integration-notes.md) | Changes and release status |
+| [Evidence and reproducibility](docs/research/EVIDENCE.md) | Aggregate data and publication safeguards |
+| [Roadmap](docs/research/ROADMAP.md) | Remaining verification and future work |
 
 ## Credits and references
 
